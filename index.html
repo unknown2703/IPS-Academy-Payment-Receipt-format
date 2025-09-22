@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IPS Academy Payment Receipt</title>
+  <style>
+    body {
+      font-family: "Times New Roman", serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f8f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .a4 {
+      width: 210mm;
+      min-height: 297mm;
+      margin: auto;
+      background: white;
+      box-sizing: border-box;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      padding: 10mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .receipt {
+      border: 1px solid #000;
+      padding: 10mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #0047AB;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #0047AB;
+      font-weight: bold;
+    }
+    .copy-type {
+      text-align: center;
+      font-size: 14px;
+      margin: 10px 0;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+    .form-table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+    }
+    .form-table td {
+      padding: 6px;
+      font-size: 14px;
+      vertical-align: top;
+    }
+    input, select, textarea {
+      border: none;
+      border-bottom: 1px dotted #000;
+      font-size: 14px;
+      background: transparent;
+      outline: none;
+      width: 90%;
+      font-family: "Times New Roman", serif;
+    }
+    /* Amount in Words single line */
+    textarea.amount-words {
+      width: 95%;
+      height: 22px;       /* always single line */
+      resize: none;
+      overflow: hidden;
+      white-space: nowrap; /* prevent wrapping */
+      text-overflow: ellipsis; /* add "..." if too long */
+    }
+    .foot {
+      padding-right: 15%;
+      padding-bottom: 0px;
+      font-size: 13px;
+      margin-top: 50px;
+      text-align: right;
+    }
+    .footer {
+      font-size: 13px;
+      margin-top: auto;
+      text-align: right;
+    }
+    .print-btn {
+      margin: 20px auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-family: "Times New Roman", serif;
+      background: #0047AB;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      display: block;
+    }
+    /* Cut line style */
+    .cut-line {
+      border-top: 2px dashed #000;
+      margin: 5mm 0;
+      text-align: center;
+      position: relative;
+    }
+    .cut-line span {
+      background: #fff;
+      position: relative;
+      top: -12px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    @page {
+      size: A4;
+      margin: 10mm 10mm 2mm 10mm;
+    }
+    @media print {
+      body { background: none; }
+      .a4 {
+        box-shadow: none;
+        margin: 0;
+        width: 210mm;
+        min-height: 297mm;
+        padding: 10mm;
+      }
+      .print-btn { display: none; }
+      select, input, textarea {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        border: none;
+        border-bottom: 1px dotted #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="a4">
+
+  <!-- Office Copy -->
+  <div class="receipt">
+    <div class="title">IPS ACADEMY</div>
+    <div class="subtitle">INSTITUTE OF ENGINEERING & SCIENCE Off Campus - 1<br>
+      (A UGC Autonomous Institute, Affiliated to RGPV)</div>
+    <div class="copy-type">Payment Receipt (Office Copy)</div>
+
+    <table class="form-table">
+      <tr>
+        <td>Student Name :</td>
+        <td><input id="student1" type="text" placeholder="Enter student name"></td>
+        <td>Date :</td>
+        <td><input id="date1" type="date"></td>
+      </tr>
+      <tr>
+        <td>Father Name :</td>
+        <td><input id="father1" type="text" placeholder="Enter father name"></td>
+      </tr>
+      <tr>
+        <td>Branch :</td>
+        <td>
+          <select id="branch1">
+            <option value="">-- Select Branch --</option>
+            <option>B.Tech (CSE)</option>
+            <option>B.Tech (AIML)</option>
+            <option>B.Tech (CSIT)</option>
+            <option>B.Tech (CS)</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>UTR No :</td>
+        <td id="utrContainer1">
+          <select id="utrSelect1">
+            <option value="">-- Select --</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>Amount in Rs. :</td>
+        <td><input id="amount1" type="text" placeholder="99,99,999"></td>
+      </tr>
+      <tr>
+        <td>Amount in Words :</td>
+        <td colspan="3"><textarea id="amountWords1" readonly class="amount-words"></textarea></td>
+      </tr>
+      <tr>
+        <td>Mode of Payment :</td>
+        <td>
+          <select id="mode1">
+            <option value="">-- Select --</option>
+            <option>Cash</option>
+            <option>UPI</option>
+            <option>Bank Transfer</option>
+            <option>Cheque</option>
+          </select>
+        </td>
+      </tr>
+    </table>
+    <div class="foot">IPS Academy</div>
+    <div class="footer">Institute of Engineering & Science Off Campus - 1</div>
+  </div>
+
+  <!-- Centered Cut Line -->
+  <div class="cut-line"><span>✂️ Cut Here ✂️</span></div>
+
+  <!-- Student Copy -->
+  <div class="receipt">
+    <div class="title">IPS ACADEMY</div>
+    <div class="subtitle">INSTITUTE OF ENGINEERING & SCIENCE Off Campus - 1<br>
+      (A UGC Autonomous Institute, Affiliated to RGPV)</div>
+    <div class="copy-type">Payment Receipt (Student Copy)</div>
+
+    <table class="form-table">
+      <tr>
+        <td>Student Name :</td>
+        <td><input id="student2" type="text" readonly></td>
+        <td>Date :</td>
+        <td><input id="date2" type="date" readonly></td>
+      </tr>
+      <tr>
+        <td>Father Name :</td>
+        <td><input id="father2" type="text" readonly></td>
+      </tr>
+      <tr>
+        <td>Branch :</td>
+        <td><input id="branch2" type="text" readonly></td>
+      </tr>
+      <tr>
+        <td>UTR No :</td>
+        <td><input id="utr2" type="text" readonly></td>
+      </tr>
+      <tr>
+        <td>Amount in Rs. :</td>
+        <td><input id="amount2" type="text" readonly></td>
+      </tr>
+      <tr>
+        <td>Amount in Words :</td>
+        <td colspan="3"><textarea id="amountWords2" readonly class="amount-words"></textarea></td>
+      </tr>
+      <tr>
+        <td>Mode of Payment :</td>
+        <td><input id="mode2" type="text" readonly></td>
+      </tr>
+    </table>
+    <div class="foot">IPS Academy</div>
+    <div class="footer">Institute of Engineering & Science Off Campus - 1</div>
+  </div>
+
+</div>
+
+<!-- Print Button -->
+<button class="print-btn" onclick="window.print()">🖨️ Print Receipt</button>
+
+<script>
+  function link(id1, id2) {
+    const f1 = document.getElementById(id1);
+    const f2 = document.getElementById(id2);
+    if (f1 && f2) f1.addEventListener("input", () => f2.value = f1.value);
+  }
+  link("student1","student2");
+  link("date1","date2");
+  link("father1","father2");
+  link("branch1","branch2");
+
+  const mode1=document.getElementById("mode1");
+  const mode2=document.getElementById("mode2");
+  mode1.addEventListener("change",()=>mode2.value=mode1.value);
+
+  const utrSelect1=document.getElementById("utrSelect1");
+  const utrContainer1=document.getElementById("utrContainer1");
+  const utr2=document.getElementById("utr2");
+
+  utrSelect1.addEventListener("change",function handleUTRChange(){
+    if(utrSelect1.value==="yes"){
+      utrContainer1.innerHTML=`<input id="utr1" type="text">`;
+      document.getElementById("utr1").addEventListener("input",e=>utr2.value=e.target.value);
+      utr2.value="";
+    } else if(utrSelect1.value==="no"){
+      utrContainer1.innerHTML=`<input id="utr1" type="text" value="Cash" readonly>`;
+      utr2.value="Cash";
+      mode1.value="Cash";
+      mode2.value="Cash";
+    } else {
+      utrContainer1.innerHTML=`<select id="utrSelect1"><option value="">-- Select --</option><option value="yes">Yes</option><option value="no">No</option></select>`;
+      document.getElementById("utrSelect1").addEventListener("change",handleUTRChange);
+      utr2.value="";
+    }
+  });
+
+  function numberToWords(num){
+    if(!num) return "";
+    const a=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+    const b=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+    function inWords(n){
+      if(n<20) return a[n];
+      if(n<100) return b[Math.floor(n/10)]+(n%10?" "+a[n%10]:"");
+      if(n<1000) return a[Math.floor(n/100)]+" Hundred"+(n%100?" "+inWords(n%100):"");
+      if(n<100000) return inWords(Math.floor(n/1000))+" Thousand"+(n%1000?" "+inWords(n%1000):"");
+      if(n<10000000) return inWords(Math.floor(n/100000))+" Lakh"+(n%100000?" "+inWords(n%100000):"");
+      return n;
+    }
+    return inWords(num)+" Rupees Only";
+  }
+
+  const amount1=document.getElementById("amount1");
+  const amount2=document.getElementById("amount2");
+  const amountWords1=document.getElementById("amountWords1");
+  const amountWords2=document.getElementById("amountWords2");
+
+  function formatIndianNumber(num) {
+    if (!num) return "";
+    let x = num.toString().replace(/\D/g, "");
+    let lastThree = x.substring(x.length - 3);
+    let otherNumbers = x.substring(0, x.length - 3);
+    if (otherNumbers !== "") lastThree = "," + lastThree;
+    return otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree;
+  }
+
+  amount1.addEventListener("input",()=>{
+    let raw = amount1.value.replace(/,/g,"");
+    if(raw) {
+      amount1.value = formatIndianNumber(raw);
+      amount2.value = formatIndianNumber(raw);
+      const words=numberToWords(parseInt(raw));
+      amountWords1.value=words;
+      amountWords2.value=words;
+    } else {
+      amount2.value="";
+      amountWords1.value="";
+      amountWords2.value="";
+    }
+  });
+</script>
+</body>
+</html>
